@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rapunzell Kuaför | Tuzla Premium Güzellik Salonu</title>
+  <meta name="description" content="Rapunzell Kuaför Tuzla'da modern saç tasarımı, bakım ve premium salon deneyimini bir araya getirir. Hızlı iletişim için hemen arayın ya da Instagram üzerinden ulaşın." />
+  <meta name="theme-color" content="#09070d" />
+  <meta property="og:title" content="Rapunzell Kuaför | Tuzla" />
+  <meta property="og:description" content="Tuzla'da premium kadın kuaförü deneyimi. Şık atmosfer, güçlü görünüm, hızlı iletişim." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="tr_TR" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#09070d;
+      --bg2:#120d18;
+      --panel:rgba(255,255,255,.06);
+      --panel2:rgba(255,255,255,.08);
+      --line:rgba(255,255,255,.1);
+      --text:#f8f3ff;
+      --muted:#cdc2da;
+      --pink:#ff4da2;
+      --pink2:#ff82bf;
+      --violet:#8d63ff;
+      --gold:#f4d9a3;
+      --shadow:0 28px 70px rgba(255,77,162,.16);
+      --container:min(1180px, calc(100% - 32px));
+      --radius-xl:32px;
+      --radius-lg:24px;
+      --radius-md:18px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      color:var(--text);
+      font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      overflow-x:hidden;
+      background:
+        radial-gradient(circle at 8% 15%, rgba(255,77,162,.16), transparent 26%),
+        radial-gradient(circle at 85% 8%, rgba(141,99,255,.14), transparent 24%),
+        radial-gradient(circle at 50% 100%, rgba(244,217,163,.10), transparent 35%),
+        linear-gradient(180deg, #07060a 0%, #0c0911 50%, #09070d 100%);
+    }
+
+    a{text-decoration:none;color:inherit}
+    img{display:block;max-width:100%}
+
+    .bg-stars,.bg-comets,.bg-glow{position:fixed;inset:0;pointer-events:none;z-index:0}
+    .bg-stars::before,.bg-stars::after{
+      content:"";
+      position:absolute;inset:0;
+      background-image:
+        radial-gradient(2px 2px at 25px 35px, rgba(255,255,255,.92), transparent 45%),
+        radial-gradient(1.5px 1.5px at 150px 95px, rgba(255,255,255,.7), transparent 45%),
+        radial-gradient(1.8px 1.8px at 285px 165px, rgba(255,130,191,.85), transparent 45%),
+        radial-gradient(1.4px 1.4px at 420px 50px, rgba(255,255,255,.75), transparent 45%),
+        radial-gradient(1.7px 1.7px at 580px 130px, rgba(244,217,163,.75), transparent 45%),
+        radial-gradient(1.4px 1.4px at 740px 205px, rgba(255,255,255,.7), transparent 45%),
+        radial-gradient(1.9px 1.9px at 880px 75px, rgba(141,99,255,.75), transparent 45%),
+        radial-gradient(1.4px 1.4px at 1040px 150px, rgba(255,255,255,.7), transparent 45%);
+      background-size:1100px 300px;
+      opacity:.34;
+      animation: twinkle 10s linear infinite;
+    }
+    .bg-stars::after{opacity:.2;animation-duration:14s;transform:scale(1.08)}
+
+    .bg-comets span{
+      position:absolute;
+      width:170px;height:2px;
+      border-radius:999px;
+      background:linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.95), rgba(255,77,162,0));
+      box-shadow:0 0 18px rgba(255,255,255,.5);
+      opacity:0;
+      animation: comet 7s linear infinite;
+      transform:rotate(-24deg);
+    }
+    .bg-comets span:nth-child(1){top:10%;left:70%;animation-delay:0s}
+    .bg-comets span:nth-child(2){top:18%;left:35%;animation-delay:1.8s}
+    .bg-comets span:nth-child(3){top:28%;left:82%;animation-delay:3.9s}
+    .bg-comets span:nth-child(4){top:7%;left:15%;animation-delay:5.7s}
+
+    .bg-glow::before,.bg-glow::after{
+      content:"";
+      position:absolute;border-radius:50%;filter:blur(90px);opacity:.24;
+    }
+    .bg-glow::before{width:280px;height:280px;background:rgba(255,77,162,.28);left:-60px;top:140px;animation: floaty 14s ease-in-out infinite}
+    .bg-glow::after{width:320px;height:320px;background:rgba(141,99,255,.18);right:-80px;top:380px;animation: floaty 17s ease-in-out infinite reverse}
+
+    .page{position:relative;z-index:1}
+
+    .navbar{
+      position:sticky;top:0;z-index:60;
+      backdrop-filter:blur(18px);
+      background:rgba(9,7,13,.62);
+      border-bottom:1px solid rgba(255,255,255,.08);
+      transition:transform .35s ease;
+    }
+    .nav-inner{
+      width:var(--container);margin:0 auto;min-height:78px;
+      display:flex;align-items:center;justify-content:space-between;gap:20px;
+    }
+    .brand{display:flex;align-items:center;gap:14px;min-width:0}
+    .brand-mark{
+      width:46px;height:46px;border-radius:16px;display:grid;place-items:center;
+      background:linear-gradient(135deg, rgba(255,77,162,.18), rgba(141,99,255,.12));
+      border:1px solid rgba(255,255,255,.12);box-shadow:var(--shadow);flex:0 0 auto;
+      font-family:"Playfair Display",serif;font-size:1.2rem;font-weight:700;
+    }
+    .brand-text{min-width:0}
+    .brand-text strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.12em;text-transform:uppercase;font-size:.96rem}
+    .brand-text span{display:block;color:var(--muted);font-size:.8rem;margin-top:2px}
+
+    .nav-links{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+    .nav-links a{padding:10px 14px;border-radius:999px;color:#ece4f6;font-size:.94rem;border:1px solid transparent;transition:.25s ease}
+    .nav-links a:hover{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1);color:#fff}
+
+    .container{width:var(--container);margin:0 auto}
+    .hero{
+      width:var(--container);margin:0 auto;min-height:calc(100vh - 78px);
+      display:grid;grid-template-columns:1.05fr .95fr;gap:38px;align-items:center;padding:54px 0 34px;
+    }
+    .eyebrow{
+      display:inline-flex;align-items:center;gap:10px;padding:9px 14px;border-radius:999px;
+      background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:#f6e5f0;
+      text-transform:uppercase;letter-spacing:.08em;font-size:.82rem;box-shadow:var(--shadow)
+    }
+    .eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,var(--pink),var(--gold));box-shadow:0 0 14px rgba(255,77,162,.8)}
+
+    .hero-copy h1{
+      margin:18px 0 18px;font-family:"Playfair Display",serif;
+      font-size:clamp(3rem, 6vw, 6rem);line-height:.92;letter-spacing:-.04em;max-width:10ch;
+    }
+    .hero-copy h1 .glow-text{
+      background:linear-gradient(120deg, #fff 0%, #ffd2e8 30%, #ff82bf 60%, #f4d9a3 100%);
+      -webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% auto;animation: shine 7s linear infinite;
+    }
+    .hero-copy p{
+      margin:0;max-width:640px;color:var(--muted);font-size:1.04rem;line-height:1.85;
+    }
+    .hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+
+    .btn{
+      position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;
+      min-height:56px;padding:0 22px;border-radius:999px;font-weight:700;letter-spacing:.01em;
+      border:1px solid rgba(255,255,255,.12);overflow:hidden;isolation:isolate;
+      transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+    .btn::before{
+      content:"";position:absolute;inset:-1px;border-radius:inherit;
+      background:linear-gradient(120deg, rgba(255,255,255,.14), rgba(255,77,162,.28), rgba(141,99,255,.2));
+      opacity:0;transition:opacity .25s ease;z-index:-2;
+    }
+    .btn::after{content:"";position:absolute;inset:1px;border-radius:inherit;background:rgba(15,12,20,.93);z-index:-1}
+    .btn:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 22px 45px rgba(255,77,162,.16);border-color:rgba(255,255,255,.2)}
+    .btn:hover::before{opacity:1}
+    .btn.primary{background:linear-gradient(135deg, rgba(255,77,162,.14), rgba(141,99,255,.08));color:#fff}
+    .btn.secondary{color:#f5eef9}
+
+    .hero-visual{position:relative;min-height:640px;display:grid;align-items:end}
+    .visual-card{
+      position:relative;min-height:640px;border-radius:36px;overflow:hidden;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02)),
+        radial-gradient(circle at 28% 25%, rgba(255,77,162,.24), transparent 25%),
+        radial-gradient(circle at 78% 15%, rgba(141,99,255,.20), transparent 23%),
+        linear-gradient(160deg, #211627 0%, #120d18 40%, #0b0811 100%);
+      border:1px solid rgba(255,255,255,.1);
+      box-shadow:0 38px 85px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.07);
+    }
+    .visual-card::before{
+      content:"";position:absolute;inset:0;
+      background:linear-gradient(180deg, rgba(255,255,255,.08), transparent 26%), radial-gradient(circle at 50% 18%, rgba(255,255,255,.16), transparent 20%);
+    }
+    .visual-card::after{
+      content:"";position:absolute;inset:auto 0 0 0;height:48%;
+      background:linear-gradient(180deg, transparent 0%, rgba(8,7,12,.15) 22%, rgba(8,7,12,.88) 100%);
+    }
+    .hair-sculpture{
+      position:absolute;right:-1%;bottom:0;width:min(96%, 600px);height:92%;z-index:1;
+      background:
+        radial-gradient(circle at 52% 13%, rgba(255,255,255,.18), transparent 10%),
+        radial-gradient(circle at 50% 18%, rgba(255,232,242,.22), transparent 12%),
+        radial-gradient(circle at 50% 33%, rgba(255,130,191,.14), transparent 25%),
+        linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,0) 28%),
+        linear-gradient(180deg, rgba(255,77,162,.08), rgba(141,99,255,.06));
+      clip-path:polygon(48% 4%, 57% 6%, 63% 11%, 69% 18%, 72% 26%, 74% 35%, 78% 44%, 82% 56%, 86% 71%, 100% 100%, 16% 100%, 22% 80%, 27% 66%, 31% 51%, 35% 39%, 40% 27%, 44% 15%);
+      filter:drop-shadow(0 0 35px rgba(255,77,162,.18));animation: floaty 11s ease-in-out infinite;
+    }
+    .strand{
+      position:absolute;border-radius:999px;background:linear-gradient(180deg, rgba(255,216,233,.8), rgba(255,77,162,0));opacity:.35;filter:blur(.3px);z-index:1;
+      animation: sway 6s ease-in-out infinite;
+      transform-origin:top center;
+    }
+    .strand.s1{width:3px;height:320px;left:51%;top:86px}
+    .strand.s2{width:2px;height:280px;left:57%;top:116px;animation-delay:.8s}
+    .strand.s3{width:2px;height:260px;left:46%;top:132px;animation-delay:1.5s}
+    .strand.s4{width:3px;height:300px;left:61%;top:96px;animation-delay:2.2s}
+
+    .float-chip{
+      position:absolute;z-index:4;padding:14px 16px;border-radius:18px;min-width:170px;
+      background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(14px);box-shadow:0 18px 45px rgba(0,0,0,.22);
+      animation: floaty 8s ease-in-out infinite;
+    }
+    .float-chip strong{display:block;font-size:1rem}
+    .float-chip span{display:block;color:var(--muted);font-size:.86rem;margin-top:4px;line-height:1.45}
+    .chip1{top:26px;left:24px}
+    .chip2{top:108px;right:22px;animation-delay:1.3s}
+    .chip3{bottom:196px;right:20px;animation-delay:2.7s}
+
+    .visual-bottom{position:absolute;left:24px;right:24px;bottom:24px;z-index:4;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .mini{
+      padding:16px;border-radius:20px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(14px);
+      box-shadow:0 14px 40px rgba(0,0,0,.20)
+    }
+    .mini strong{display:block;font-size:1.08rem}
+    .mini span{display:block;color:var(--muted);font-size:.9rem;line-height:1.55;margin-top:6px}
+
+    section{padding:44px 0}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+    .section-head h2{margin:0;font-family:"Playfair Display",serif;font-size:clamp(2rem, 3vw, 3.3rem);line-height:1;letter-spacing:-.03em}
+    .section-head p{margin:0;color:var(--muted);max-width:650px;line-height:1.8}
+
+    .cards-3,.services,.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card,.service,.review,.contact-card,.hours-card,.cta-box{
+      position:relative;padding:24px;border-radius:26px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(14px);overflow:hidden;
+      box-shadow:0 18px 50px rgba(0,0,0,.22);transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+    }
+    .card::before,.service::before,.review::before,.contact-card::before,.hours-card::before,.cta-box::before{
+      content:"";position:absolute;inset:0;background:linear-gradient(120deg, transparent, rgba(255,255,255,.08), transparent);transform:translateX(-120%);transition:transform .95s ease;pointer-events:none
+    }
+    .card:hover::before,.service:hover::before,.review:hover::before,.contact-card:hover::before,.hours-card:hover::before,.cta-box:hover::before{transform:translateX(120%)}
+    .card:hover,.service:hover,.review:hover,.contact-card:hover,.hours-card:hover{transform:translateY(-6px);box-shadow:0 24px 60px rgba(255,77,162,.12);border-color:rgba(255,255,255,.18)}
+
+    .icon{
+      width:54px;height:54px;border-radius:16px;display:grid;place-items:center;margin-bottom:18px;
+      background:linear-gradient(135deg, rgba(255,77,162,.18), rgba(141,99,255,.12));border:1px solid rgba(255,255,255,.12);font-size:1.3rem
+    }
+    .card h3,.service h3,.review h3,.contact-card h3,.hours-card h3,.cta-box h3{margin:0 0 10px;font-size:1.15rem}
+    .card p,.service p,.review p,.contact-card p,.cta-box p{margin:0;color:var(--muted);line-height:1.78}
+
+    .service-top,.review-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+    .badge{padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);font-size:.8rem;color:#ffe6f2;white-space:nowrap}
+
+    .gallery{display:grid;grid-template-columns:1.2fr .8fr .8fr;gap:16px;grid-auto-rows:230px}
+    .gallery-card{
+      position:relative;border-radius:28px;overflow:hidden;min-height:230px;border:1px solid rgba(255,255,255,.1);
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02)),
+        radial-gradient(circle at 30% 22%, rgba(255,77,162,.24), transparent 22%),
+        radial-gradient(circle at 78% 18%, rgba(141,99,255,.18), transparent 20%),
+        linear-gradient(160deg, #1a1321, #0e0a14);
+      box-shadow:0 18px 50px rgba(0,0,0,.22);
+    }
+    .gallery-card.large{grid-row:span 2;min-height:476px}
+    .gallery-card::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg, rgba(255,255,255,.08), transparent 32%), radial-gradient(circle at 60% 70%, rgba(244,217,163,.13), transparent 24%)}
+    .gallery-card::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(180deg, transparent 0%, rgba(9,7,13,.86) 100%)}
+    .label{position:absolute;top:16px;left:16px;z-index:2;padding:8px 12px;border-radius:999px;background:rgba(10,8,14,.45);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(12px);font-size:.8rem}
+    .overlay{position:absolute;left:18px;right:18px;bottom:18px;z-index:2}
+    .overlay strong{display:block;font-size:1.04rem;margin-bottom:6px}
+    .overlay span{display:block;color:#d8cee4;font-size:.94rem;line-height:1.55}
+
+    .reviews .review-name{font-weight:700}
+    .stars{color:var(--gold);letter-spacing:.18em;white-space:nowrap}
+
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+    .contact-links{display:grid;gap:12px;margin-top:18px}
+    .contact-link{
+      display:flex;align-items:flex-start;gap:14px;padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);transition:.25s ease
+    }
+    .contact-link:hover{transform:translateY(-3px);background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16)}
+    .contact-link .dot{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg, rgba(255,77,162,.18), rgba(141,99,255,.12));border:1px solid rgba(255,255,255,.1);font-size:1rem;flex:0 0 auto}
+    .contact-link b{display:block;margin-bottom:3px}
+    .contact-link span{display:block;color:var(--muted);line-height:1.6;font-size:.95rem}
+
+    .hours-list{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+    .hours-list li{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+    .hours-list li:last-child{border-bottom:0;padding-bottom:0}
+    .hours-list strong{font-size:.96rem}
+    .hours-list span{color:#f1e8f9;text-align:right}
+
+    .map-card{border-radius:30px;overflow:hidden;border:1px solid rgba(255,255,255,.1);background:#0d0b12;min-height:460px;box-shadow:0 25px 60px rgba(0,0,0,.24)}
+    .map-card iframe{width:100%;height:100%;min-height:460px;border:0}
+
+    .cta-box{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:center;padding:30px;border-radius:30px;background:linear-gradient(135deg, rgba(255,77,162,.10), rgba(141,99,255,.08)), rgba(255,255,255,.05)}
+    .cta-box h3{font-family:"Playfair Display",serif;font-size:clamp(2rem, 3vw, 3rem);line-height:1;margin-bottom:8px}
+    .cta-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end}
+
+    footer{padding:24px 0 94px}
+    .footer-line{width:var(--container);margin:0 auto;padding-top:20px;border-top:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;color:#cdbfd9;font-size:.93rem}
+
+    .sticky-actions{position:fixed;right:16px;bottom:16px;z-index:70;display:grid;gap:10px}
+    .floating-btn{
+      min-height:56px;min-width:56px;padding:0 18px;border-radius:18px;display:flex;align-items:center;justify-content:center;gap:10px;
+      background:rgba(13,10,18,.86);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(15px);box-shadow:0 18px 40px rgba(0,0,0,.28);
+      font-weight:700;transition:.25s ease
+    }
+    .floating-btn:hover{transform:translateY(-4px) scale(1.03);box-shadow:0 24px 50px rgba(255,77,162,.18);border-color:rgba(255,255,255,.2)}
+
+    .reveal{opacity:0;transform:translateY(26px);transition:opacity .85s ease, transform .85s ease}
+    .reveal.visible{opacity:1;transform:none}
+
+    @keyframes twinkle{0%,100%{opacity:.22;transform:translateY(0)}50%{opacity:.42;transform:translateY(-4px)}}
+    @keyframes floaty{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-12px,0)}}
+    @keyframes comet{0%{transform:translate3d(0,0,0) rotate(-24deg) scaleX(.5);opacity:0}8%{opacity:1}20%{transform:translate3d(-220px,140px,0) rotate(-24deg) scaleX(1);opacity:0}100%{transform:translate3d(-220px,140px,0) rotate(-24deg) scaleX(1);opacity:0}}
+    @keyframes shine{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+    @keyframes sway{0%,100%{transform:rotate(0deg)}50%{transform:rotate(3deg)}}
+
+    @media (max-width:1100px){
+      .hero{grid-template-columns:1fr;gap:28px;min-height:auto;padding-top:34px}
+      .hero-visual,.visual-card{min-height:560px}
+      .cards-3,.services,.reviews,.contact-grid,.cta-box{grid-template-columns:1fr 1fr}
+      .gallery{grid-template-columns:1fr 1fr;grid-auto-rows:220px}
+      .gallery-card.large{grid-column:span 2;grid-row:span 1;min-height:220px}
+      .cta-actions{justify-content:flex-start}
+    }
+
+    @media (max-width:760px){
+      .nav-inner{min-height:70px;padding:10px 0;align-items:flex-start;flex-direction:column}
+      .nav-links{width:100%;justify-content:flex-start;overflow:auto;flex-wrap:nowrap;padding-bottom:4px}
+      .nav-links a{white-space:nowrap;padding:10px 12px;font-size:.88rem}
+      .hero{padding:24px 0 16px}
+      .hero-copy h1{font-size:clamp(2.6rem, 14vw, 4.4rem);max-width:100%}
+      .hero-copy p{font-size:.98rem}
+      .hero-actions{display:grid;grid-template-columns:1fr;gap:12px}
+      .btn{width:100%}
+      .hero-visual,.visual-card{min-height:520px;border-radius:28px}
+      .hair-sculpture{width:100%;right:0;height:86%}
+      .float-chip{padding:12px 14px;min-width:auto}
+      .chip2{top:92px;right:16px}
+      .chip3{bottom:174px;right:16px}
+      .visual-bottom{left:14px;right:14px;bottom:14px;grid-template-columns:1fr}
+      .cards-3,.services,.reviews,.contact-grid,.cta-box,.gallery{grid-template-columns:1fr}
+      .gallery-card.large{grid-column:auto;min-height:260px}
+      .card,.service,.review,.contact-card,.hours-card,.cta-box{padding:20px}
+      .section-head h2{font-size:2.15rem}
+      .hours-list li{align-items:flex-start;flex-direction:column;gap:6px}
+      .hours-list span{text-align:left}
+      .map-card,.map-card iframe{min-height:340px}
+      .sticky-actions{right:12px;left:12px;bottom:12px;grid-template-columns:repeat(3,1fr)}
+      .floating-btn{min-height:54px;padding:0 10px;border-radius:16px;font-size:.87rem}
+      footer{padding-bottom:98px}
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      *,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+      .reveal{opacity:1;transform:none}
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BeautySalon",
+    "name": "Rapunzell Kuaför",
+    "telephone": "+90 552 220 49 23",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Yayla, Şinasi Dural Cd. No:60",
+      "addressLocality": "Tuzla",
+      "addressRegion": "İstanbul",
+      "postalCode": "34944",
+      "addressCountry": "TR"
+    },
+    "sameAs": [
+      "https://www.instagram.com/kuafor_rapunzell/"
+    ],
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.6",
+      "reviewCount": "208"
+    },
+    "openingHoursSpecification": [
+      {"@type":"OpeningHoursSpecification","dayOfWeek":"Tuesday","opens":"09:00","closes":"17:00"},
+      {"@type":"OpeningHoursSpecification","dayOfWeek":"Wednesday","opens":"09:00","closes":"17:00"},
+      {"@type":"OpeningHoursSpecification","dayOfWeek":"Thursday","opens":"09:00","closes":"17:00"},
+      {"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"00:00","closes":"23:59"},
+      {"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"00:00","closes":"23:59"},
+      {"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"00:00","closes":"23:59"},
+      {"@type":"OpeningHoursSpecification","dayOfWeek":"Monday","opens":"00:00","closes":"23:59"}
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="bg-stars"></div>
+  <div class="bg-comets"><span></span><span></span><span></span><span></span></div>
+  <div class="bg-glow"></div>
+
+  <div class="page">
+    <header class="navbar" id="top">
+      <div class="nav-inner">
+        <a class="brand" href="#top" aria-label="Rapunzell Kuaför Ana Sayfa">
+          <div class="brand-mark">R</div>
+          <div class="brand-text">
+            <strong>Rapunzell Kuaför</strong>
+            <span>Tuzla İstanbul</span>
+          </div>
+        </a>
+
+        <nav class="nav-links" aria-label="Menü">
+          <a href="#anasayfa">anasayfa</a>
+          <a href="#hizmetler">hizmetler</a>
+          <a href="#galeri">galeri</a>
+          <a href="#yorumlar">yorumlar</a>
+          <a href="#iletisim">iletişim</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="anasayfa">
+        <div class="hero-copy reveal">
+          <span class="eyebrow">tuzlada premium kadın kuaförü deneyimi</span>
+          <h1>ışıltısı uzun kalan <span class="glow-text">güçlü salon</span> hissi</h1>
+          <p>Rapunzell Kuaför modern saç çizgisi güçlü görünüm ve dikkat çeken salon atmosferini tek sahnede toplar. Hızlı iletişim rahat konum ve premium hissi bir araya getiren şık bir dijital vitrin.</p>
+
+          <div class="hero-actions">
+            <a class="btn primary" href="tel:+905522204923">📞 hemen ara</a>
+            <a class="btn secondary" href="https://wa.me/905522204923" target="_blank" rel="noopener">✦ whatsapp</a>
+            <a class="btn secondary" href="https://www.instagram.com/kuafor_rapunzell/" target="_blank" rel="noopener">⌁ instagram</a>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="visual-card">
+            <div class="float-chip chip1">
+              <strong>4.6 puan</strong>
+              <span>208 yorumla güven veren görünüm</span>
+            </div>
+            <div class="float-chip chip2">
+              <strong>24 saat açık günler</strong>
+              <span>cuma cumartesi pazar ve pazartesi aktif</span>
+            </div>
+            <div class="float-chip chip3">
+              <strong>tek dokunuş iletişim</strong>
+              <span>telefon whatsapp instagram</span>
+            </div>
+
+            <div class="hair-sculpture"></div>
+            <div class="strand s1"></div>
+            <div class="strand s2"></div>
+            <div class="strand s3"></div>
+            <div class="strand s4"></div>
+
+            <div class="visual-bottom">
+              <div class="mini">
+                <strong>premium atmosfer</strong>
+                <span>parlak ama dengeli salon hissi modern ve lüks görünümle birleşir</span>
+              </div>
+              <div class="mini">
+                <strong>şehir içi kolay ulaşım</strong>
+                <span>Yayla Şinasi Dural Caddesi üzerinde net konum avantajı</span>
+              </div>
+              <div class="mini">
+                <strong>sosyal görünürlük</strong>
+                <span>instagram bağlantısıyla güçlü ve hızlı temas akışı</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="container">
+          <div class="section-head reveal">
+            <h2>öne çıkan salon gücü</h2>
+            <p>yüksek yorum birikimi dikkat çeken çalışma düzeni ve modern görünümle ilk temasta güven veren güçlü bir dijital duruş</p>
+          </div>
+          <div class="cards-3">
+            <article class="card reveal">
+              <div class="icon">✦</div>
+              <h3>güven veren değerlendirme</h3>
+              <p>208 yorum ve 4.6 puan salonu ilk anda dikkat çeken ve merak uyandıran güçlü bir noktaya taşır.</p>
+            </article>
+            <article class="card reveal">
+              <div class="icon">✧</div>
+              <h3>esnek çalışma ritmi</h3>
+              <p>haftanın belirli günlerinde 24 saat açık düzen hızlı karar veren ziyaretçiye ciddi kolaylık sağlar.</p>
+            </article>
+            <article class="card reveal">
+              <div class="icon">❖</div>
+              <h3>hızlı bağlantı akışı</h3>
+              <p>ara whatsapp ve instagram bağlantılarıyla tek ekrandan direkt iletişim kurulabilir.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="hizmetler">
+        <div class="container">
+          <div class="section-head reveal">
+            <h2>öne çıkan hizmet alanları</h2>
+            <p>bakımlı görünüm güçlü renk etkisi ve özel gün şıklığını destekleyen premium salon akışı</p>
+          </div>
+          <div class="services">
+            <article class="service reveal">
+              <div class="service-top">
+                <h3>saç kesim ve form</h3>
+                <span class="badge">net duruş</span>
+              </div>
+              <p>yüz hattına ve stile uyum sağlayan modern çizgilerle daha dengeli ve daha güçlü görünüm.</p>
+            </article>
+            <article class="service reveal">
+              <div class="service-top">
+                <h3>renk ve ton geçişi</h3>
+                <span class="badge">ışıltılı etki</span>
+              </div>
+              <p>saçı daha canlı daha dikkat çekici ve daha derin gösteren parlak ton uyumu.</p>
+            </article>
+            <article class="service reveal">
+              <div class="service-top">
+                <h3>bakım ve yenileme</h3>
+                <span class="badge">saç konforu</span>
+              </div>
+              <p>yumuşaklık canlılık ve toparlanmış görünüm hissini güçlendiren bakım atmosferi.</p>
+            </article>
+            <article class="service reveal">
+              <div class="service-top">
+                <h3>fön ve şekillendirme</h3>
+                <span class="badge">günlük şıklık</span>
+              </div>
+              <p>günün temposuna hızlı uyum sağlayan düzenli ve bakımlı bitiş etkisi.</p>
+            </article>
+            <article class="service reveal">
+              <div class="service-top">
+                <h3>özel gün hazırlığı</h3>
+                <span class="badge">çarpıcı görünüm</span>
+              </div>
+              <p>davet nişan söz ya da özel günlerde daha özenli daha iddialı bir salon dokunuşu.</p>
+            </article>
+            <article class="service reveal">
+              <div class="service-top">
+                <h3>kişisel salon deneyimi</h3>
+                <span class="badge">premium akış</span>
+              </div>
+              <p>iletişim kolaylığı modern görünüm ve güçlü salon hissiyle tamamlanan şık deneyim çizgisi.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="galeri">
+        <div class="container">
+          <div class="section-head reveal">
+            <h2>görsel atmosfer</h2>
+            <p>karışmayan düzen net tipografi ve lüks geçişlerle kusursuz görünen premium salon vitrini</p>
+          </div>
+          <div class="gallery">
+            <article class="gallery-card large reveal">
+              <div class="label">premium görünüm</div>
+              <div class="overlay">
+                <strong>ilk bakışta güçlü izlenim</strong>
+                <span>temiz düzen editorial hava ve dikkat çeken parlak geçişlerle yüksek kalite salon hissi</span>
+              </div>
+            </article>
+            <article class="gallery-card reveal">
+              <div class="label">renk dengesi</div>
+              <div class="overlay">
+                <strong>ışıltılı ama kontrollü</strong>
+                <span>göz yormayan modern tonlarla şık ve zengin görünüm</span>
+              </div>
+            </article>
+            <article class="gallery-card reveal">
+              <div class="label">bakım ritmi</div>
+              <div class="overlay">
+                <strong>özenli salon akışı</strong>
+                <span>rahat ama premium duran pürüzsüz deneyim hissi</span>
+              </div>
+            </article>
+            <article class="gallery-card reveal">
+              <div class="label">özel gün</div>
+              <div class="overlay">
+                <strong>hazırlıkta güçlü sahne</strong>
+                <span>daha dikkat çekici daha özenli bir görünüm için etkileyici zemin</span>
+              </div>
+            </article>
+            <article class="gallery-card reveal">
+              <div class="label">sosyal vitrin</div>
+              <div class="overlay">
+                <strong>instagramla uyumlu tarz</strong>
+                <span>ekranda da premium görünen canlı salon havası</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="yorumlar">
+        <div class="container">
+          <div class="section-head reveal">
+            <h2>yorum gücü</h2>
+            <p>dijital tarafta güven oluşturan sosyal kanıt etkisi salonun ilk temasını ciddi biçimde kuvvetlendirir</p>
+          </div>
+          <div class="reviews">
+            <article class="review reveal">
+              <div class="review-top">
+                <div>
+                  <div class="review-name">güven veren puan</div>
+                  <small>genel değerlendirme</small>
+                </div>
+                <div class="stars">★★★★★</div>
+              </div>
+              <p>4.6 ortalama puan yeni gelen ziyaretçide daha ilk bakışta sağlam bir güven duygusu oluşturur.</p>
+            </article>
+            <article class="review reveal">
+              <div class="review-top">
+                <div>
+                  <div class="review-name">yoğun yorum birikimi</div>
+                  <small>208 yorum</small>
+                </div>
+                <div class="stars">★★★★★</div>
+              </div>
+              <p>yüksek yorum sayısı salonun aktif tercih edildiğini ve görünürlüğünün güçlü olduğunu hissettirir.</p>
+            </article>
+            <article class="review reveal">
+              <div class="review-top">
+                <div>
+                  <div class="review-name">hızlı iletişim avantajı</div>
+                  <small>tek dokunuş erişim</small>
+                </div>
+                <div class="stars">★★★★★</div>
+              </div>
+              <p>telefon whatsapp ve instagram bağlantıları randevuya giden yolu daha hızlı ve daha temiz hale getirir.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="iletisim">
+        <div class="container">
+          <div class="section-head reveal">
+            <h2>iletişim ve konum</h2>
+            <p>net adres rahat ulaşım ve düzenli saat yapısıyla salon bağlantısını sade ama güçlü biçimde bir araya getiren alan</p>
+          </div>
+
+          <div class="contact-grid">
+            <div class="stack">
+              <article class="contact-card reveal">
+                <h3>hemen ulaş</h3>
+                <p>telefon whatsapp ve instagram üzerinden rapunzell ile hızlı şekilde bağlantı kurabilirsin.</p>
+                <div class="contact-links">
+                  <a class="contact-link" href="tel:+905522204923">
+                    <div class="dot">📞</div>
+                    <div>
+                      <b>telefon</b>
+                      <span>0552 220 49 23</span>
+                    </div>
+                  </a>
+                  <a class="contact-link" href="https://wa.me/905522204923" target="_blank" rel="noopener">
+                    <div class="dot">✦</div>
+                    <div>
+                      <b>whatsapp</b>
+                      <span>tek dokunuşla yazışma başlat</span>
+                    </div>
+                  </a>
+                  <a class="contact-link" href="https://www.instagram.com/kuafor_rapunzell/" target="_blank" rel="noopener">
+                    <div class="dot">⌁</div>
+                    <div>
+                      <b>instagram</b>
+                      <span>@kuafor_rapunzell</span>
+                    </div>
+                  </a>
+                  <a class="contact-link" href="https://maps.google.com/?q=Yayla%20Sinasi%20Dural%20Cd.%20No%2060%20Tuzla%20Istanbul" target="_blank" rel="noopener">
+                    <div class="dot">⌘</div>
+                    <div>
+                      <b>adres</b>
+                      <span>Yayla Şinasi Dural Cd. No:60 34944 Tuzla İstanbul</span>
+                    </div>
+                  </a>
+                </div>
+              </article>
+
+              <article class="hours-card reveal">
+                <h3>çalışma saatleri</h3>
+                <ul class="hours-list">
+                  <li><strong>pazartesi</strong><span>24 saat açık</span></li>
+                  <li><strong>salı</strong><span>09:00 – 17:00</span></li>
+                  <li><strong>çarşamba</strong><span>09:00 – 17:00</span></li>
+                  <li><strong>perşembe</strong><span>09:00 – 17:00</span></li>
+                  <li><strong>cuma</strong><span>24 saat açık</span></li>
+                  <li><strong>cumartesi</strong><span>24 saat açık</span></li>
+                  <li><strong>pazar</strong><span>24 saat açık</span></li>
+                </ul>
+              </article>
+            </div>
+
+            <div class="map-card reveal">
+              <iframe
+                loading="lazy"
+                allowfullscreen
+                referrerpolicy="no-referrer-when-downgrade"
+                src="https://www.google.com/maps?q=Yayla%20%C5%9Einasi%20Dural%20Cd.%20No%3A60%20Tuzla%20%C4%B0stanbul&z=16&output=embed">
+              </iframe>
+            </div>
+          </div>
+
+          <div class="cta-box reveal">
+            <div>
+              <h3>rapunzell ile şimdi bağlantı kur</h3>
+              <p>tek ekrandan ara yaz ya da instagrama geç salonla en hızlı şekilde temas kur.</p>
+            </div>
+            <div class="cta-actions">
+              <a class="btn primary" href="tel:+905522204923">ara</a>
+              <a class="btn secondary" href="https://wa.me/905522204923" target="_blank" rel="noopener">whatsapp</a>
+              <a class="btn secondary" href="https://www.instagram.com/kuafor_rapunzell/" target="_blank" rel="noopener">instagram</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-line">
+        <span>Rapunzell Kuaför</span>
+        <span>Tuzla İstanbul</span>
+      </div>
+    </footer>
+  </div>
+
+  <div class="sticky-actions">
+    <a class="floating-btn" href="https://wa.me/905522204923" target="_blank" rel="noopener">✦ <span>wp</span></a>
+    <a class="floating-btn" href="tel:+905522204923">📞 <span>ara</span></a>
+    <a class="floating-btn" href="https://www.instagram.com/kuafor_rapunzell/" target="_blank" rel="noopener">⌁ <span>insta</span></a>
+  </div>
+
+  <script>
+    const revealEls = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    },{threshold:.14});
+    revealEls.forEach(el=>io.observe(el));
+
+    const navbar = document.querySelector('.navbar');
+    let lastY = window.scrollY;
+    window.addEventListener('scroll', ()=>{
+      const currentY = window.scrollY;
+      if(currentY > 120 && currentY > lastY){
+        navbar.style.transform = 'translateY(-100%)';
+      }else{
+        navbar.style.transform = 'translateY(0)';
+      }
+      lastY = currentY;
+    }, {passive:true});
+
+    document.querySelectorAll('.btn, .floating-btn').forEach(btn=>{
+      btn.addEventListener('mousemove', e=>{
+        if(window.innerWidth < 768) return;
+        const rect = btn.getBoundingClientRect();
+        const x = e.clientX - rect.left - rect.width / 2;
+        const y = e.clientY - rect.top - rect.height / 2;
+        btn.style.transform = `translate(${x * 0.05}px, ${y * 0.05}px) translateY(-3px)`;
+      });
+      btn.addEventListener('mouseleave', ()=>{ btn.style.transform = ''; });
+    });
+  </script>
+</body>
+</html>
